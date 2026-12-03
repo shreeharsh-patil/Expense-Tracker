@@ -2,7 +2,7 @@
 
 # 💰 Expense-Tracker
 
-### High-Performance Personal Finance Ledger, Data Visualization & Budget Analysis Platform
+### Personal finance ledger, budgets, and spending charts
 
 **Expense-Tracker** is a clean, full-stack personal finance orchestration system engineered to map transactional income and expenditure trajectories. By implementing strict category isolation alongside real-time analytical data aggregation, the framework converts raw transaction sequences into structured, interactive financial overviews, enabling users to monitor micro-spending habits, set balancing budgets, and audit localized cash flows.
 
@@ -111,42 +111,43 @@ sequenceDiagram
 
 *(Interface mockup or screenshot of the application could go here)*
 
-## 🚀 Deployment & Local Initialization
+## Run Spendly locally
 
-### Core Framework Dependencies
-* **Runtime Sandbox Environment**: Node.js >= 18.x or comparable modern LTS
-* **Database Engine Instance**: Active MongoDB cluster (Local deployment or MongoDB Atlas Cloud URI)
-* **Package Manager Core**: npm, yarn, or pnpm
+The root development script runs the Express application and watches Tailwind CSS for its server-rendered interface. The separate Next.js UI under `frontend/` is optional; its development API proxy expects Express on port 5001.
 
-### Environment Setup Sequences
+### Express UI and API
 
-#### 1. Repository Mirroring & Dependency Matching
-```bash
-# Clone the financial system repository source
-git clone https://github.com/shreeharsh-patil/Expense-Tracker.git
-cd Expense-Tracker
+Use Node.js 22 or newer, npm, and a disposable development MongoDB database.
 
-# Install root dependencies across the project landscape
+```sh
 npm install
+npm run install:backend
 ```
 
-#### 2. Local Environment Allocation
-Configure a root-level `.env` profile with the connection strings and configuration definitions shown below:
-```ini
-PORT=5000
-MONGO_URI="mongodb+srv://<username>:<password>@cluster.mongodb.net/expense_tracker_db"
-NODE_ENV=development
+Create `backend/.env` with:
+
+- `MONGODB_URI` — your development MongoDB connection URL (`MONGO_URL` is also accepted).
+- `SECRET_KEY` — a strong random session secret.
+- `PORT` — optional; Express defaults to `5001`. Leave this unchanged when using the Next.js frontend’s default proxy.
+
+Run `npm run dev` from the repository root and open [http://localhost:5001](http://localhost:5001). To run Express alone, use `npm run dev:backend`.
+
+### Optional Next.js UI
+
+With Express already running on port 5001:
+
+```sh
+npm ci --prefix frontend
+npm run dev --prefix frontend
 ```
 
-#### 3. Bootstrap Dev Environment
-```bash
-# Run client and backend instances concurrently
-npm run dev
+Open [http://localhost:3000](http://localhost:3000). A production compilation of this frontend can be checked with `npm run build --prefix frontend`.
 
-# Alternative fallback if scripts require isolated boots:
-# Backend boot: npm run server
-# Client boot: cd client && npm start
-```
+### Backend tests
+
+Run `npm test --prefix backend`. The test helper starts a temporary MongoDB instance with `mongodb-memory-server`; the first run may need to download a MongoDB binary. Do not point these tests at a personal or production database.
+
+---
 
 ## 📁 Framework Directory Architecture
 
